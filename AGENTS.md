@@ -53,6 +53,7 @@ When testing the UI: use a temp `DSH_HOME` and copy a profile with `cp -R`, then
 
 - `lib/client.js` is not transpiled or type-checked: run `node --check lib/client.js` after edits.
 - CI (`.github/workflows/ci.yml`, Node 22.19 and 24) runs `npm test`, `node --check` on `lib/*.js`, and `npm run check:package` (manifest paths exist, locale meta parses, everything ships in the tarball). Run the same three locally before pushing. Green on GitHub for both Node versions.
+- Release: bump `version` in `package.json`, commit to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. `.github/workflows/release.yml` checks the tag equals `v<version>` and is on `main`, reruns the checks, and runs `npm publish` through npm trusted publishing (OIDC, no token). It needs the trusted publisher configured on npmjs.com (package settings: owner `ascengate`, repo `dsh-ascengate-balance`, workflow `release.yml`); it has not run yet. A version can never be republished.
 - The agent shell keeps `export`ed variables between calls. After a test run with a temp home, `unset DSH_HOME ASCENGATE_API_KEY`, or `--dump-config` and `dsh plugin` silently act on the empty temp home (the plugin layer then looks missing).
 - Installing from GitHub fetches sources only; this package needs no build, so no `allowBuilds` entry is required.
 - The reference plugin `nailing10086-zx/dsh-custom-ui` was read, not run. It registers its routes with `ctx.webServer.register` and shadows the built-in `stats` dock entry; this plugin deliberately does neither (see Invariants).
