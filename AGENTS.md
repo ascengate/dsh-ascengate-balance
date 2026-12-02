@@ -7,7 +7,7 @@ DeepSeek Harness (DSH) plugin: shows the Ascengate balance (`GET {BASE_URL}/v1/b
 | Path | Role |
 |---|---|
 | `package.json` | Manifest. `dsh.bundle.patch` mounts the plugin; `dsh.client` + `exports["./client"]` declare the browser half. |
-| `cordis.patch.yml` | Bundle layer: inserts row `ascengate-balance` -> `dsh-ascengate-balance`. |
+| `cordis.patch.yml` | Bundle layer: inserts row `ascengate-balance` -> `@ascengate/dsh-ascengate-balance`. |
 | `lib/index.js` | Host half. Registers `GET /api/ascengate-balance` via `ctx.connection.fetch.register`; resolves the key via `ctx.credentials`; caches and de-duplicates upstream calls. |
 | `lib/balance.js` | Pure helpers: `balanceUrl`, `parseDecimal` (BigInt, never float), `normalizeBalance`, `reasonForStatus`. Only file with unit tests. |
 | `lib/client.js` | Browser half. Hand-written `window.__ModuleLoader__.load` module; registers the pill in slot `conversation.composer.dock`. |
@@ -47,7 +47,7 @@ Checked on `dsh --profile web` against a throwaway mock gateway (isolated `DSH_H
 
 **Desktop app: confirmed working by the maintainer** (not reproducible in CI or from the CLI). Mechanism: `dsh-app://app/*` non-static requests are forwarded to the Host HTTP server with its cookie, so the relative `fetch` reaches the same fenced route.
 
-When testing the UI: use a temp `DSH_HOME` and copy a profile with `cp -R`, then re-point `node_modules/dsh-ascengate-balance` to an absolute path (pnpm links are relative and break after the copy). A fresh home shows a first-run modal; dismiss it before typing.
+When testing the UI: use a temp `DSH_HOME` and copy a profile with `cp -R`, then re-point `node_modules/@ascengate/dsh-ascengate-balance` to an absolute path (pnpm links are relative and break after the copy). A fresh home shows a first-run modal; dismiss it before typing.
 
 ## Gotchas
 

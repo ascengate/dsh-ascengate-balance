@@ -1,5 +1,5 @@
 {
-  "name": "dsh-ascengate-balance",
+  "name": "@ascengate/dsh-ascengate-balance",
   "version": "0.1.0",
   "description": "Ascengate balance pill in the DeepSeek Harness composer dock.",
   "license": "MIT",
@@ -13,6 +13,9 @@
   "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "ascengate", "balance"],
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "main": "./lib/index.js",

@@ -37,7 +37,7 @@ Override by id in the profile's `cordis.patch.yml` (a patch replaces the whole `
 
 ```yaml
 - id: ascengate-balance
-  name: dsh-ascengate-balance
+  name: '@ascengate/dsh-ascengate-balance'
   config:
     baseURL: https://ascengate.me/v1   # a trailing /v1 is stripped, never doubled
     credential: ASCENGATE_API_KEY
