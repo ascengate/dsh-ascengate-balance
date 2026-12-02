@@ -10,12 +10,10 @@ Ascengate balance pill for DeepSeek Harness. It sits in the row under the messag
 ## Install
 
 ```sh
-dsh plugin --profile web add github:ascengate/dsh-ascengate-balance
-# local checkout:
-dsh plugin --profile web add link:/path/to/dsh-ascengate-balance
+dsh plugin --profile web add @ascengate/dsh-ascengate-balance
 ```
 
-Restart `dsh web` afterwards. The package ships plain JS, so a git install needs no build permission.
+Restart `dsh web` afterwards. Other sources work the same way, for example a pinned git tag (`github:ascengate/dsh-ascengate-balance#v0.1.0`) or a local checkout (`link:/path/to/dsh-ascengate-balance`). The package ships plain JS, so a git install needs no build permission.
 
 **Desktop app:** the `dsh` CLI refuses to manage the `desktop` profile ("managed exclusively by the Electron application"). Install from the app's **Plugins** page instead (it accepts a registry name, git address, tarball or absolute path), then restart the app.
 
