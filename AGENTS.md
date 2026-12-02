@@ -24,7 +24,7 @@ dsh plugin --profile web add link:$PWD                           # mount locally
 dsh --profile web --dump-config | grep -A2 ascengate-balance    # layer is present
 ```
 
-`dsh --profile desktop ...` is refused by the CLI (managed by the Electron app).
+`dsh --profile desktop ...` and `dsh plugin --profile desktop ...` are refused by the CLI (managed by the Electron app); install into the desktop profile from the app's Plugins page.
 
 ## Invariants
 
@@ -45,7 +45,7 @@ Server: successful result cached `cacheTtlMs` (30 s), failures and forced refres
 
 Checked on `dsh --profile web` against a throwaway mock gateway (isolated `DSH_HOME`, never `~/.dsh`): 401 with no token, 403 for foreign `Host`/`Origin`, pill states (normal, key limit, empty, error), error path after the gateway disappears. Not checked against the real Ascengate gateway.
 
-**Not run: the Electron desktop app.** The reasoning from the installed app's code: `dsh-app://app/*` non-static requests are forwarded to the Host HTTP server with its cookie, so the relative `fetch` should reach the same route. Treat that as unconfirmed until someone runs `DeepSeek Harness.app` with the plugin linked into the `desktop` profile.
+**Desktop app: confirmed working by the maintainer** (not reproducible in CI or from the CLI). Mechanism: `dsh-app://app/*` non-static requests are forwarded to the Host HTTP server with its cookie, so the relative `fetch` reaches the same fenced route.
 
 When testing the UI: use a temp `DSH_HOME` and copy a profile with `cp -R`, then re-point `node_modules/dsh-ascengate-balance` to an absolute path (pnpm links are relative and break after the copy). A fresh home shows a first-run modal; dismiss it before typing.
 

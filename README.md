@@ -17,6 +17,8 @@ dsh plugin --profile web add link:/path/to/dsh-ascengate-balance
 
 Restart `dsh web` afterwards. The package ships plain JS, so a git install needs no build permission.
 
+**Desktop app:** the `dsh` CLI refuses to manage the `desktop` profile ("managed exclusively by the Electron application"). Install from the app's **Plugins** page instead (it accepts a registry name, git address, tarball or absolute path), then restart the app.
+
 ## Key
 
 The plugin reads `ASCENGATE_API_KEY` through the Host credentials seam (environment variable or credential store), the same key the `ascengate` provider uses. It is sent only to the gateway, from the Host process; the browser calls the Host route `GET /api/ascengate-balance` and receives amounts only.
@@ -27,7 +29,7 @@ The route is registered on Connection's authenticated fetch channel (`ctx.connec
 
 Verified: the `web` profile (`dsh --profile web`) against a mock gateway: 401 without a token, 403 for a foreign `Host`/`Origin`, the pill with a valid session, and the pill turning to "Balance unavailable" when the gateway goes away.
 
-**Not run: the Electron desktop app.** Read from the installed app's code, not observed: the desktop shell serves its page from `dsh-app://app/` and forwards every non-static request on that origin, with the Host cookie, to the Host's HTTP server. The client's document-relative `fetch('api/ascengate-balance')` should therefore reach the same fenced route. The CLI refuses to compose the `desktop` profile, so this was not exercised.
+**Desktop app: confirmed working** (reported by the maintainer on the Electron app; the CLI cannot compose that profile, so it is not covered by automated checks). The desktop shell serves its page from `dsh-app://app/` and forwards non-static requests, with the Host cookie, to the Host's HTTP server, so the client's document-relative `fetch('api/ascengate-balance')` reaches the same fenced route.
 
 ## Config
 
