@@ -29,7 +29,7 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.js\"",
     "check:package": "node scripts/check-package.mjs"
   },
   "dsh": {

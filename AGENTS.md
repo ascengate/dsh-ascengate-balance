@@ -19,7 +19,7 @@ UI strings live in the `dictionaries` object in `lib/client.js` (`en`, `ru`; `zh
 ## Commands
 
 ```sh
-pnpm test                                                        # node --test test/
+pnpm test                                                        # node --test "test/*.test.js"
 dsh plugin --profile web add link:$PWD                           # mount locally; restart dsh web after
 dsh --profile web --dump-config | grep -A2 ascengate-balance    # layer is present
 ```
