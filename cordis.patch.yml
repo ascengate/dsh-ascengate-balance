@@ -1,0 +1,8 @@
+# Mounts the Ascengate balance plugin as a profile layer.
+# Override any option from the profile's own cordis.patch.yml by id:
+#   - id: ascengate-balance
+#     name: dsh-ascengate-balance
+#     config: { baseURL: 'https://ascengate.me/v1' }
+- insert:
+    - id: ascengate-balance
+      name: dsh-ascengate-balance

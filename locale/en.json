@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ascengate balance",
+    "description": "Shows your Ascengate balance in the pill row under the message composer. The key is read on the Host from ASCENGATE_API_KEY and never reaches the browser; the balance is requested from the gateway's /v1/balance every 30 seconds and after the model replies."
+  }
+}
